@@ -1,54 +1,53 @@
+"""Validate incoming file names against the configured naming pattern.
+
+Functions:
+    is_valid_file_name: Check one file name against a compiled regex pattern.
+    split_files: Separate a list of file names into valid and invalid lists.
+
+The pattern is compiled once at startup (see config_reader) and passed in,
+so this module holds no pattern of its own.
+"""
+
 import re
 
 def is_valid_file_name(
     file_name: str,
-    pattern: re.Pattern) -> bool:
-    """
-    Check whether a file name matches the compiled regex pattern.
+    pattern: re.Pattern[str],
+) -> bool:
+    """Return True when the entire filename matches the compiled pattern.
 
     Args:
-        file_name: Name of the file to validate.
-        pattern: Compiled regex pattern used for filename validation.
+        file_name: Filename to validate, without its directory path.
+        pattern: Compiled regular-expression pattern.
 
     Returns:
-        True if the entire filename matches the pattern, otherwise False.
+        True if the filename matches the pattern; otherwise, False.
     """
-
-    # Match the entire file name against the compiled regex pattern.
     return pattern.fullmatch(file_name) is not None
 
 
-def split_files(file_names: list[str], pattern: str) -> tuple[list[str], list[str]]:
-    """Split file names into valid and invalid lists based on a regex pattern.
+def split_files(
+    file_names: list[str],
+    pattern: re.Pattern[str],
+) -> tuple[list[str], list[str]]:
+    """Separate filenames into valid and invalid lists.
 
     Args:
-        file_names: List of file names to check.
-        pattern: Regex pattern a valid file name must match.
+        file_names: Filenames to validate.
+        pattern: Compiled regular-expression pattern for valid filenames.
 
     Returns:
-        A tuple (valid_files, invalid_files) of two lists of file names.
+        A tuple containing (valid_files, invalid_files).
     """
-    valid_files = []
-    invalid_files = []
+    compiled_pattern = re.compile(pattern)
+
+    valid_files: list[str] = []
+    invalid_files: list[str] = []
 
     for file_name in file_names:
-        if is_valid_file_name(file_name, pattern):
+        if is_valid_file_name(file_name, compiled_pattern):
             valid_files.append(file_name)
         else:
             invalid_files.append(file_name)
 
     return valid_files, invalid_files
-
-
-def has_valid_header(header_line: str, expected_columns: list[str]) -> bool:
-    """Check whether a header line has the expected columns in the expected order.
-
-    Args:
-        header_line: First line of a file, e.g. "id,name,address,amount".
-        expected_columns: Column names the header must match, in order.
-
-    Returns:
-        True if the header matches exactly, otherwise False.
-    """
-    columns = header_line.strip().split(",")
-    return columns == expected_columns
