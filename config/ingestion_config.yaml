@@ -26,3 +26,10 @@ polling:
 tables:
   audit_table_name: "ingested_files"     # Table storing file ingestion audit history
   data_table_name: "ingested_records"    # Table storing successfully ingested records
+
+# Database connection configuration
+database:
+  host: "localhost"           # Where MySQL runs
+  port: 3306                    # MySQL port number
+  database_name: "file_ingestion"   # Schema that holds the tables
+  driver: "com.mysql.cj.jdbc.Driver"       # JDBC driver class used by Spark
