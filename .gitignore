@@ -7,3 +7,6 @@ data/rejected/*
 !data/raw_files/.gitkeep
 !data/processed/.gitkeep
 !data/rejected/.gitkeep
+logs/
+.env.*
+!.env.example
