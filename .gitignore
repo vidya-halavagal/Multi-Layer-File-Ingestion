@@ -1,4 +1,9 @@
 .ipynb_checkpoints/
 __pycache__/
-processed/
 .env
+data/raw_files/*
+data/processed/*
+data/rejected/*
+!data/raw_files/.gitkeep
+!data/processed/.gitkeep
+!data/rejected/.gitkeep
