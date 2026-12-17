@@ -21,7 +21,7 @@ def fetch_target_files(target_dir: str) -> list[str]:
         full_file_path = os.path.join(target_dir, file_name)
 
         # Add only files, not folders.
-        if os.path.isfile(full_file_path) and file_name.lower().endswith(".txt"):
+        if os.path.isfile(full_file_path) and file_name.lower().endswith((".txt",".csv")):
             target_files.append(file_name)
 
     return target_files
