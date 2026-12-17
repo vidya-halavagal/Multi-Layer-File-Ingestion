@@ -1,0 +1,17 @@
+# Feed: orders
+# Rules for order files only
+
+feed_name: "orders"
+
+# Expected file name: orders_date.csv
+file_name_pattern: '^orders_\d{8}\.csv$'
+
+delimiter: ","
+
+target_table: "orders"
+
+# Column names and types, in file order
+file_columns:
+  order_id: integer
+  item: string
+  price: double
