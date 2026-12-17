@@ -143,7 +143,8 @@ def get_file_columns(config: dict[str, Any]) -> dict[str, str]:
         TypeError or ValueError: If the column configuration is invalid.
     """
     try:
-        file_columns = config["file_validation"]["file_columns"]
+        section = config.get("file_validation", config)
+        file_columns = section["file_columns"]
     except KeyError as error:
         raise KeyError(f"Missing configuration key: {error}") from error
 
@@ -184,7 +185,8 @@ def get_file_name_pattern(config: dict[str, Any]) -> re.Pattern:
 
     try:
         # Extract the filename pattern from the YAML configuration.
-        pattern = config["file_validation"]["file_name_pattern"]
+        section = config.get("file_validation", config)
+        pattern = section["file_name_pattern"]
 
     # Raise a descriptive error if a required configuration key is missing.
     except KeyError as error:
@@ -287,3 +289,24 @@ def build_spark_schema(file_columns: dict[str, str]) -> StructType:
 
     # StructType represents the complete schema; StructField represents one column.
     return StructType(fields)
+
+
+# --- feeds reading ---
+
+def load_feed_config(feed_name: str, feeds_dir: str = "config/feeds") -> dict[str, Any]:
+    """Load the YAML settings of one feed by its name.
+
+    Args:
+        feed_name: Name of the feed, like "customers".
+        feeds_dir: Folder that holds the feed YAML files.
+
+    Returns:
+        The feed settings as a dict.
+
+    Raises:
+        FileNotFoundError: If no YAML file exists for this feed.
+    """
+    feed_path = Path(feeds_dir) / f"{feed_name}.yaml"
+    if not feed_path.exists():
+        raise FileNotFoundError(f"Feed config not found: {feed_path}")
+    return load_yaml_config(feed_path)
