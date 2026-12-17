@@ -5,27 +5,16 @@ paths:
   rejected_directory: "data/rejected"   # Directory for rejected files
   log_directory: "logs"                 # Directory for application log files
 
-# File validation configuration
-file_validation:
-  # Expected filename format: name_address_date.txt
-  file_name_pattern: '^[a-zA-Z]+_[a-zA-Z]+_\d{8}\.txt$'
-
-  # column names and types, in file order
-  file_columns:
-    id: integer
-    name: string
-    address: string
-    amount: double
 
 # Polling and execution configuration
 polling:
   interval_minutes: 5           # Time interval between polling cycle starts
   execution_budget_minutes: 4   # Maximum time allocated for processing in each cycle
-
+  stuck_timeout_minutes: 30     # Minutes a file may stay PROCESSING before it is marked FAILED and retried
+  
 # Database table configuration
 tables:
   audit_table_name: "ingested_files"     # Table storing file ingestion audit history
-  data_table_name: "ingested_records"    # Table storing successfully ingested records
 
 # Database connection configuration
 database:
@@ -33,3 +22,7 @@ database:
   port: 3306                    # MySQL port number
   database_name: "file_ingestion"   # Schema that holds the tables
   driver: "com.mysql.cj.jdbc.Driver"       # JDBC driver class used by Spark
+
+# A FAILED file is tried again each poll; after this many retries it is rejected
+retry:
+  max_retries: 3
