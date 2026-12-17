@@ -144,6 +144,7 @@ class AuditRepository:
         self,
         file_name: str,
         file_hash: str,
+        feed_name: str,
         version: int,
         retry_count: int,
     ) -> int:
@@ -153,6 +154,7 @@ class AuditRepository:
             (
                 file_name,
                 file_hash,
+                feed_name,
                 version,
                 IngestionStatus.PROCESSING.value,
                 retry_count,
@@ -161,10 +163,12 @@ class AuditRepository:
             return_last_id=True,
         )
 
+        
     def log_file_rejection(
         self,
         file_name: str,
         file_hash: str,
+        feed_name: str,
         version: int,
         reason: str,
         retry_count: int = 0,
@@ -175,12 +179,15 @@ class AuditRepository:
             (
                 file_name,
                 file_hash,
+                feed_name,
                 version,
                 IngestionStatus.REJECTED.value,
                 reason,
                 retry_count,
             ),
         )
+
+    
 
     def mark_file_loaded(self, audit_id: int, row_count: int) -> bool:
         """Update a PROCESSING row to LOADED and record how many rows were saved."""
