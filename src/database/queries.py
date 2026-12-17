@@ -42,32 +42,34 @@ GET_FILE_HISTORY = """
 # Inserts
 # ---------------------------------------------------------------------------
 
-# Params: file_name, file_hash, version, status (PROCESSING), retry_count
+# Params: file_name, file_hash, feed_name, version, status (PROCESSING), retry_count
 INSERT_PROCESSING = """
     INSERT INTO ingested_files (
         file_name,
         file_hash,
+        feed_name,
         version,
         status,
         retry_count
     )
-    VALUES (%s, %s, %s, %s, %s)
+    VALUES (%s, %s, %s, %s, %s, %s)
 """
 
-# Params: file_name, file_hash, version, status (REJECTED), reason, retry_count
+# Params: file_name, file_hash, feed_name, version, status (REJECTED), reason, retry_count
 # Used when a file is rejected before it ever reaches PROCESSING
 # (invalid name or duplicate).
 INSERT_REJECTED = """
     INSERT INTO ingested_files (
         file_name,
         file_hash,
+        feed_name,
         version,
         status,
         reason,
         retry_count,
         processed_at
     )
-    VALUES (%s, %s, %s, %s, %s, %s, NOW())
+    VALUES (%s, %s, %s, %s, %s, %s, %s, NOW())
 """
 
 # ---------------------------------------------------------------------------
