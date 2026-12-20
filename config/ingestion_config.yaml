@@ -1,0 +1,28 @@
+# Directory configuration
+paths:
+  target_directory: "data/raw_files"    # Directory containing incoming TXT files
+  processed_directory: "data/processed" # Directory for successfully processed files
+  rejected_directory: "data/rejected"   # Directory for rejected files
+  log_directory: "logs"                 # Directory for application log files
+
+
+# Polling and execution configuration
+polling:
+  interval_minutes: 5           # Time interval between polling cycle starts
+  execution_budget_minutes: 4   # Maximum time allocated for processing in each cycle
+  stuck_timeout_minutes: 30     # Minutes a file may stay PROCESSING before it is marked FAILED and retried
+  
+# Database table configuration
+tables:
+  audit_table_name: "ingested_files"     # Table storing file ingestion audit history
+
+# Database connection configuration
+database:
+  host: "localhost"           # Where MySQL runs
+  port: 3306                    # MySQL port number
+  database_name: "file_ingestion"   # Schema that holds the tables
+  driver: "com.mysql.cj.jdbc.Driver"       # JDBC driver class used by Spark
+
+# A FAILED file is tried again each poll; after this many retries it is rejected
+retry:
+  max_retries: 3

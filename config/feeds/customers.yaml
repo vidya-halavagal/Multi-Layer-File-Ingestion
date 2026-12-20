@@ -1,0 +1,18 @@
+# Feed: customers
+# Rules for customer files only
+
+feed_name: "customers"
+
+# Expected file name: name_address_date.txt
+file_name_pattern: '^[a-zA-Z]+_[a-zA-Z]+_\d{8}\.txt$'
+
+delimiter: ","
+
+target_table: "customers"
+
+# Column names and types, in file order
+file_columns:
+  id: integer
+  name: string
+  address: string
+  amount: double
